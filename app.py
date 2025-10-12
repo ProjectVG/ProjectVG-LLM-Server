@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from src.api.routes import router
+from src.api.routes_advanced import router_advanced
 from src.api.system_routes import system_router
 from src.api.exception_handlers import (
     validation_exception_handler,
@@ -25,8 +26,8 @@ setup_logging()
 # FastAPI 앱 생성
 app = FastAPI(
     title="LLM Server API",
-    description="OpenAI API를 사용한 채팅 서버",
-    version="1.0.0"
+    description="OpenAI API를 사용한 채팅 서버 (Basic + Advanced)",
+    version="2.0.0"
 )
 
 # CORS 미들웨어 추가
@@ -46,8 +47,9 @@ app.add_exception_handler(ConfigurationException, configuration_exception_handle
 app.add_exception_handler(Exception, generic_exception_handler)
 
 # 라우터 등록
-app.include_router(router)
-app.include_router(system_router)
+app.include_router(router)              # Basic API
+app.include_router(router_advanced)     # Advanced API
+app.include_router(system_router)       # System API
 
 logger = get_logger(__name__)
 
